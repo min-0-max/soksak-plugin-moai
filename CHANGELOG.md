@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- M32: The specs page seeds no `.moai/`, and the release build writes no seed.
 - M34: The specs page runs `spec-audit` and a settings save runs `config-load` with their declared arguments.
 - M31: The version is 0.0.6, and the plugin requires agents 0.0.5.
 - M30: The release build compiles `plugin/bin/moai` from the pinned moai-adk source with `release/patches/claude-config-dir.patch`, so the moai hooks keep the Claude Code data of a session in the configuration home of `CLAUDE_CONFIG_DIR` and no longer remove the task folders of `~/.claude`.

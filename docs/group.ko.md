@@ -23,10 +23,8 @@ Build는 다음도 써요.
 - `maker/index.js`: `agents`를 내보내는 data module이에요. moai agent마다 `name`(frontmatter에서), `path`(메이커 폴더 안의 정의. 예: `.claude/agents/moai/manager-spec.md`), `cli`(`claude`)를 가지고, 정의에 `model:` 줄이 있으면 `model`도 가져요. agents는 member 세션에 그 model을 적용해요.
 - `maker/moai.js`: `plugin.json`이 기여하는 group module이에요. 원본 `src/group.js`와 data module을 esbuild로 import 없는 파일 하나로 묶어요. core가 provider 페이지에 기여한 module 파일만 허용하기 때문이에요.
 - `maker/settings.json`: release 설정 중 hook 등록이 아닌 것이에요.
-- `maker/seed/index.json`: 릴리스 빌드가 쓰며, `version`은 고정한 릴리스 태그이고 `files`는 `maker/seed/.moai` 기준 상대 경로 목록이에요. 정렬되어 있고, template은 `.tmpl` 접미사를 유지해요. plugin modules 경로는 폴더를 나열하지 않으므로 페이지가 이 목록을 읽어요.
-- `maker/seed/.moai`: release `.moai` 폴더예요. Template은 렌더링하지 않았어요. 페이지가 `.tmpl` 8개를 프로젝트 값으로 렌더링해요. `ProjectName`은 폴더 이름이에요. Git 값은 `.git/config`에서 와요(moai의 `detectGitConfig` 규칙이에요. remote가 없으면 manual, remote가 있으면 personal이고, origin host가 provider를 정해요). `ConversationLanguage`와 출력 언어는 페이지 문서의 `navigator.language` 기본 언어 부분이에요. 웹 뷰가 보고하는 시스템 언어예요(core는 응용 프로그램 locale을 선언하지 않아요). moai의 언어 집합(`ko`, `en`, `ja`, `zh`, `es`, `fr`, `de`)에 없는 언어는 이름과 집합을 적은 오류로 거부하고, 파일을 쓰지 않아요. `UserName`은 비어 있어요. init에는 user name 플래그가 없기 때문이에요. `DevelopmentMode`는 `tdd`, `TestCoverageTarget`은 85, `EnforceQuality`는 true예요. 이것은 init 기본값이에요(`internal/template/context.go`, `internal/cli/init.go`). `CreatedAt`은 시드 시각이고, `Version`은 고정된 `v3.1.2`, `ResolvedMoaiPath`는 `$MOAI_PLUGIN/bin/moai`예요. group이 메이커 폴더로 설정한 변수를 agent 프로세스의 shell이 펼쳐서, 프로젝트에는 설치된 폴더가 들어가지 않아요. 사용자는 설정 화면에서 이 값을 바꿔요.
 
-페이지는 페이지를 열 때마다 프로젝트를 시드하고, 없는 파일만 써요. files sidecar로 `.moai/`를 나열하고, 없는 파일의 폴더마다 `createFolder`(멱등)를 보내고, 없는 파일마다 `write`를 `expect: null`로 보내며, 있는 파일은 그대로 두어요. 보고에 쓴 파일과 남긴 파일을 적어요. 시드가 완전하면 두 번째 실행은 `createFolder`와 `write`를 보내지 않아요. `init`은 실행하지 않아요. `.git`이 폴더가 아니면 remote를 읽을 수 없으므로 거부해요.
+페이지는 시작할 때 `.moai/`에 아무것도 쓰지 않고, 릴리스도 `.moai/` 폴더의 복사본을 싣지 않아요. moai는 `.moai/config`의 파일이 없어도 내장 기본값으로 동작하고, 설정을 저장할 때 section 파일을 써요. 그래서 설정 저장(`config-load`)이 사람이 정한 값을 써요.
 
 ## Group 함수
 
@@ -36,7 +34,7 @@ Build는 다음도 써요.
 - `plugin`: `plugin`. 이 plugin의 설치된 폴더 기준 메이커 폴더예요.
 - `clis`: `claude`만.
 - `agents`: data module의 목록.
-- `variables`: `MOAI_HOME`은 `{home}/.moai`, `MOAI_PLUGIN`은 메이커 폴더 `{plugin}`이에요. agent hook과 `ResolvedMoaiPath`가 `MOAI_PLUGIN`을 써요.
+- `variables`: `MOAI_HOME`은 `{home}/.moai`, `MOAI_PLUGIN`은 메이커 폴더 `{plugin}`이에요. agent hook이 `MOAI_PLUGIN`을 써요.
 - `folders`: moai 출력의 `.moai/`, 그리고 `memory: project`를 선언한 agent가 쓰는 `.claude/agent-memory/`.
 - `rules`: moai 출력은 `.moai/` 아래에만 둔다는 위치 규칙 하나.
 

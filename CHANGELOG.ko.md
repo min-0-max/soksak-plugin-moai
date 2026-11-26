@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- M32: specs page는 `.moai/`를 seed하지 않고, release build는 seed를 쓰지 않는다.
 - M34: specs page는 `spec-audit`를, 설정 저장은 `config-load`를 선언된 인자로 실행한다.
 - M31: version은 0.0.6이고, agents 0.0.5를 요구해요.
 - M30: Release build가 고정된 moai-adk 원본에 `release/patches/claude-config-dir.patch`를 적용해 `plugin/bin/moai`를 compile해요. 그래서 moai hook은 세션의 Claude Code 데이터를 `CLAUDE_CONFIG_DIR`의 설정 home에 두고, 더는 `~/.claude`의 task 폴더를 지우지 않아요.

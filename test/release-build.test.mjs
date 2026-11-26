@@ -1,7 +1,7 @@
 // Checks the release build of the moai plugin on a fixture of the upstream release layout (moai-adk v3.1.2 `.claude` folder).
 // The build reads the release file, checks its sha256, writes the maker folder plugin/ (agents, skills, commands, output styles,
-// workflows, rules, hooks, the moai binary and the license) and maker/ with the agent list, the group module, the non-hook settings and
-// the seed (scripts/build-release.mjs).
+// workflows, rules, hooks, the moai binary and the license) and maker/ with the agent list, the group module and the non-hook settings
+// (scripts/build-release.mjs).
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
@@ -218,15 +218,10 @@ test("the contributed group module maker/moai.js is one file with no import, bec
   });
 });
 
-test("the release .moai folder is shipped as maker/seed/.moai, templates unrendered, for the page to render with the project values", () => {
+test("the release build writes no seed of .moai: the page starts no seed and the release holds no copy of the .moai templates", () => {
   withBuild(({ releaseFile, sha256, patch, out }) => {
     buildRelease({ releaseFile, sha256, version: VERSION, out, patch });
-    assert.equal(readFileSync(join(out, "maker", "seed", ".moai", "config", "sections", "user.yaml.tmpl"), "utf8"), 'user:\n  name: "{{.UserName}}"\n');
-    assert.equal(readFileSync(join(out, "maker", "seed", ".moai", "README.md"), "utf8"), "# moai project\n");
-    assert.deepEqual(JSON.parse(readFileSync(join(out, "maker", "seed", "index.json"), "utf8")), {
-      version: "v3.1.2",
-      files: ["README.md", "config/sections/user.yaml.tmpl"],
-    });
+    assert.equal(existsSync(join(out, "maker", "seed")), false, "maker/seed is written");
   });
 });
 

@@ -62,3 +62,11 @@ test("the page passes the five config-load arguments that plugin.json declares t
   assert.deepEqual(section.CONFIG_LOAD_ARGS, declared);
   assert.match(read("ui/specs.js"), /run: \(name, args\) => bridge\.runtime\.program\.run\(name, args\)/);
 });
+
+// The page starts no seed: it writes nothing into .moai, so the settings save writes the values that the person sets (docs/group.md).
+test("the page starts no seed and writes no file of .moai at its start", () => {
+  for (const file of ["ui/specs.js", "ui/specs.html"]) {
+    assert.doesNotMatch(read(file), /seed/i, `${file} names a seed; the page must write nothing into .moai at its start`);
+  }
+  assert.doesNotMatch(read("ui/specs.js"), /createFolder/, "the page creates a folder at its start");
+});

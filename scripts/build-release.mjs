@@ -14,7 +14,6 @@
 //   maker/index.js        the data module: the moai agents with their path in the maker folder and the model of each definition
 //   maker/moai.js         the contributed group module: src/group.js and maker/index.js bundled into one file with no import
 //   maker/settings.json   the settings of the release that are not hook registrations (the account settings)
-//   maker/seed/.moai      the release .moai folder with its templates unrendered (the page renders them with the project values)
 // The release file must equal its sha256 pin before anything is extracted or written. The build reads no other network address than the
 // release file and the Go modules of its go.sum.
 import { execFileSync } from "node:child_process";
@@ -197,25 +196,9 @@ export function buildRelease({ releaseFile, sha256, version, out, patch }) {
     writeFileSync(join(plugin, "hooks", "hooks.json"), `${JSON.stringify({ hooks: moved }, null, 2)}\n`);
     writeFileSync(join(out, "maker", "settings.json"), `${JSON.stringify(rest, null, 2)}\n`);
 
-    // seed: the release .moai folder, shipped unrendered; the page renders its templates with the project values
-    const seedSource = join(root, "internal", "template", "templates", ".moai");
-    if (!existsSync(seedSource)) throw new Error("release has no .moai template folder: internal/template/templates/.moai");
-    cpSync(seedSource, join(out, "maker", "seed", ".moai"), { recursive: true });
-    // The page reads the seed through the plugin modules path, which lists no folder, so the build writes the file list
-    // (relative to .moai, templates with their suffix) and the release version that the page writes into Version.
-    const seedFiles = listFiles(seedSource).sort();
-    writeFileSync(join(out, "maker", "seed", "index.json"), `${JSON.stringify({ version, files: seedFiles }, null, 2)}\n`);
   } finally {
     rmSync(work, { recursive: true, force: true });
   }
-}
-
-// Lists the files under folder as paths relative to it, with a slash between the parts.
-function listFiles(folder, prefix = "") {
-  return readdirSync(join(folder, prefix), { withFileTypes: true }).flatMap((entry) => {
-    const path = prefix === "" ? entry.name : `${prefix}/${entry.name}`;
-    return entry.isDirectory() ? listFiles(folder, path) : [path];
-  });
 }
 
 // readText returns the UTF-8 text of a file of the release; a file that is not UTF-8 text is an error that names it.

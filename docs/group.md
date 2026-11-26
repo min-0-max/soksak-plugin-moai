@@ -23,10 +23,8 @@ The build also writes:
 - `maker/index.js`, a data module that exports `agents`: one object per moai agent with `name` (from the frontmatter), `path` (the definition in the maker folder, for example `.claude/agents/moai/manager-spec.md`), `cli` (`claude`) and `model` when the definition has a `model:` line. agents applies the model to a member session.
 - `maker/moai.js`, the group module that `plugin.json` contributes: the source `src/group.js` and the data module bundled with esbuild into one file with no import, because core grants a provider page only the contributed module file.
 - `maker/settings.json`, the settings of the release that are not hook registrations.
-- `maker/seed/index.json`, written by the release build: `version` is the pinned release tag and `files` lists each file of the seed relative to `maker/seed/.moai`, sorted, with a template keeping its `.tmpl` suffix. The page reads this list because the plugin modules path lists no folder.
-- `maker/seed/.moai`, the release `.moai` folder with its templates unrendered. The page renders the eight `.tmpl` files with the project values: `ProjectName` is the folder name; the git values come from `.git/config` (moai's `detectGitConfig` rules: no remote is manual, any remote is personal, the origin host sets the provider); `ConversationLanguage` and the output languages are the primary subtag of `navigator.language` of the page document, the system language that the web view reports (the core declares no application locale); a language outside moai's set (`ko`, `en`, `ja`, `zh`, `es`, `fr`, `de`) is refused with an error that names it and the set, and no file is written; `UserName` is empty, because init has no user name flag; `DevelopmentMode` is `tdd`, `TestCoverageTarget` is 85 and `EnforceQuality` is true, the init defaults (`internal/template/context.go`, `internal/cli/init.go`); `CreatedAt` is the seed time; `Version` is the pinned `v3.1.2`; `ResolvedMoaiPath` is `$MOAI_PLUGIN/bin/moai`, which the shell of the agent process expands with the variable that the group sets to the maker folder, so the project holds no installed folder. The person changes these values in the settings screen.
 
-The page seeds the project at each page start, and writes only what is missing. It lists `.moai/` through the files sidecar, creates each folder of a missing file with `createFolder` (idempotent), writes each missing file with `write` and `expect: null`, and keeps each existing file as it is; the report names the written and the kept files. A second run over a complete seed sends no `createFolder` and no `write`. `init` never runs. A `.git` that is not a folder is refused, because the remote cannot be read from it.
+The page writes nothing into `.moai/` at its start, and the release ships no copy of the `.moai/` folder. moai works without the files of `.moai/config` on its built-in defaults, and it writes a section file when a setting is saved, so the settings save (`config-load`) writes the values that the person sets.
 
 ## Group function
 
@@ -36,7 +34,7 @@ The page seeds the project at each page start, and writes only what is missing. 
 - `plugin`: `plugin`, the maker folder relative to the installed folder of this plugin.
 - `clis`: `claude` only.
 - `agents`: the list of the data module.
-- `variables`: `MOAI_HOME` set to `{home}/.moai` and `MOAI_PLUGIN` set to `{plugin}`, the maker folder, which the agent hooks and `ResolvedMoaiPath` use.
+- `variables`: `MOAI_HOME` set to `{home}/.moai` and `MOAI_PLUGIN` set to `{plugin}`, the maker folder, which the agent hooks use.
 - `folders`: `.moai/`, the outputs of moai, and `.claude/agent-memory/`, which the agents that declare `memory: project` write.
 - `rules`: one location rule, which says that the outputs of moai go only under `.moai/`.
 

@@ -7,7 +7,6 @@ import { build } from "esbuild";
 // entry: the module in vendor/ that re-exports the library; output: the bundle the page imports; name: the installed package.
 const LIBRARIES = [
   { entry: "vendor/yaml.js", output: "ui/vendor/yaml.js", notices: "ui/vendor/yaml.LICENSE.txt", name: "yaml" },
-  { entry: "vendor/go-template.js", output: "ui/vendor/go-template.js", notices: "ui/vendor/go-template.LICENSE.txt", name: "@promptctl/go-template-js" },
 ];
 
 const root = new URL("../", import.meta.url);
