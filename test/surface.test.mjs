@@ -44,3 +44,21 @@ test("the page modules hold no timer, polling interval or timeout: the page upda
     assert.doesNotMatch(read(file), TIMERS, `${file} starts a timer; the page must update from the files sidecar events, not from a timer`);
   }
 });
+
+// The spec-audit program declares five literal slots, and the host refuses a run whose argument count differs (docs/spec/native-surfaces.md#program-runs).
+test("the page runs spec-audit with the five arguments that plugin.json declares", async () => {
+  const declared = manifest.programs["spec-audit"].args;
+  assert.equal(declared.length, 5, "plugin.json spec-audit must declare five slots");
+  const model = await import("../ui/specs-model.js");
+  assert.deepEqual(model.SPEC_AUDIT_ARGS, declared);
+  assert.match(read("ui/specs.js"), /program\.run\(SPEC_AUDIT_PROGRAM, SPEC_AUDIT_ARGS\)/);
+});
+
+// The config-load program declares five slots too, and the settings save runs it with the same arguments (docs/spec/native-surfaces.md#program-runs).
+test("the page passes the five config-load arguments that plugin.json declares to the save flow", async () => {
+  const declared = manifest.programs["config-load"].args;
+  assert.equal(declared.length, 5, "plugin.json config-load must declare five slots");
+  const section = await import("../ui/section-save.js");
+  assert.deepEqual(section.CONFIG_LOAD_ARGS, declared);
+  assert.match(read("ui/specs.js"), /run: \(name, args\) => bridge\.runtime\.program\.run\(name, args\)/);
+});

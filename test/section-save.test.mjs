@@ -2,6 +2,7 @@
 // the load fails. The files sidecar is a store that follows the write rules of core docs/spec/files.md (expect, changed on disk).
 import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import test from "node:test";
 import { saveSection } from "../ui/section-save.js";
 
@@ -102,4 +103,19 @@ test("saveSection writes nothing when the check of the new text throws", async (
   );
   assert.equal(files.get(PATH).text, BEFORE);
   assert.deepEqual(runs, []);
+});
+
+// The save flow runs config-load with the arguments that plugin.json declares for its slots.
+test("saveSection runs config-load with the declared arguments of plugin.json", async () => {
+  const files = new Map([[PATH, { text: BEFORE }]]);
+  const calls = [];
+  const run = async (name, args) => {
+    calls.push({ name, args });
+    return { code: 0, stdout: "{}", stderr: "", truncated: { stdout: false, stderr: false } };
+  };
+  await saveSection({
+    check: noCheck, section: "quality", path: ["quality", "test_coverage_target"], value: 90, request: sidecarStore(files).request, run,
+  });
+  const declared = JSON.parse(readFileSync(new URL("../plugin.json", import.meta.url), "utf8")).programs["config-load"].args;
+  assert.deepEqual(calls, [{ name: "config-load", args: declared }]);
 });

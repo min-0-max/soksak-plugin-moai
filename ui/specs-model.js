@@ -2,6 +2,10 @@
 // (core docs/spec/sidecars.md, sidecar @soksak/sidecar-files); the project root is the root of the sidecar session.
 
 export const SPECS_PATH = ".moai/specs";
+// The declared program of plugin.json that prints the MUST-FIX drift findings of the SPECs (docs/spec/native-surfaces.md#program-runs).
+export const SPEC_AUDIT_PROGRAM = "spec-audit";
+// The arguments of the declared slots of spec-audit in plugin.json: the host refuses a run whose count or literal slots differ.
+export const SPEC_AUDIT_ARGS = ["spec", "audit", "--json", "--base-dir", "."];
 const SPEC_FOLDER = /^SPEC-[A-Z0-9]+(?:-[A-Z0-9]+)*$/;
 
 // The paths that the page may watch: the moai folder, its state and SPEC folders, and the state folders of the records. A watch

@@ -3,7 +3,7 @@
 import { createViewBridge } from "@soksak/plugin-api/view";
 import { seedMoaiProject } from "./seed.js";
 import { programStdout } from "./program-reply.js";
-import { listRequest, SPECS_PATH, specIds, watchPathsOf, watchSpecsRequest, WATCH_CANDIDATES } from "./specs-model.js";
+import { listRequest, SPEC_AUDIT_ARGS, SPEC_AUDIT_PROGRAM, SPECS_PATH, specIds, watchPathsOf, watchSpecsRequest, WATCH_CANDIDATES } from "./specs-model.js";
 import { recordRows, STATE_FOLDERS } from "./state-records.js";
 import { specDetailRows } from "./spec-detail-model.js";
 import { checkSectionText, CHECKED_SECTIONS, parseSettingValue } from "./section-check.js";
@@ -13,8 +13,6 @@ import { saveSection } from "./section-save.js";
 import { readSpecRequest } from "./spec-frontmatter.js";
 
 const SIDECAR = "@soksak/sidecar-files";
-// The declared program of plugin.json that prints the MUST-FIX drift findings of the SPECs (docs/spec/native-surfaces.md#program-runs).
-const SPEC_AUDIT_PROGRAM = "spec-audit";
 
 // Errors of this page go through the one display path of the view: the bridge writes each one to the application log.
 const bridge = createViewBridge({
@@ -109,7 +107,7 @@ async function refreshDetail(folders) {
       documents.set(folder, { error: error.message });
     }
   }));
-  const auditText = programStdout(SPEC_AUDIT_PROGRAM, await bridge.runtime.program.run(SPEC_AUDIT_PROGRAM, []));
+  const auditText = programStdout(SPEC_AUDIT_PROGRAM, await bridge.runtime.program.run(SPEC_AUDIT_PROGRAM, SPEC_AUDIT_ARGS));
   if (generation !== detailGeneration) return;
   const rows = specDetailRows(folders, documents, auditText);
   mustFixTotal = rows.reduce((total, row) => total + row.mustFix.length, 0);
@@ -264,7 +262,7 @@ async function saveSetting() {
       path,
       value,
       request,
-      run: (name) => bridge.runtime.program.run(name, []),
+      run: (name, args) => bridge.runtime.program.run(name, args),
     });
     settingsStatus.textContent = `saved ${path.join(".")}`;
   } finally {
