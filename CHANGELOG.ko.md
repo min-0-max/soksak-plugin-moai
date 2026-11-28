@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.
 - M32: specs page는 `.moai/`를 seed하지 않고, release build는 seed를 쓰지 않는다.
 - M34: specs page는 `spec-audit`를, 설정 저장은 `config-load`를 선언된 인자로 실행한다.
 - M31: version은 0.0.6이고, agents 0.0.5를 요구해요.

@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
 - M32: The specs page seeds no `.moai/`, and the release build writes no seed.
 - M34: The specs page runs `spec-audit` and a settings save runs `config-load` with their declared arguments.
 - M31: The version is 0.0.6, and the plugin requires agents 0.0.5.
