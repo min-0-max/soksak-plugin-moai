@@ -1,5 +1,6 @@
 # Features
 
+- [~] M36 — P1: Release the `maker` field of `plugin.json` as version 0.0.7, which the registry format 4 build reads from the newest listed version. Remains: the push to main and the release run.
 - [o] M35 — P1: The package.json repository field names the repository by its https address, https://github.com/min-0-max/soksak-plugin-moai, the form that the registry requires. Input: the field held the npm form git+https://github.com/min-0-max/soksak-plugin-moai.git. Behavior: the field holds https://github.com/min-0-max/soksak-plugin-moai. Verified: make check passes.
 - [ ] M33 — P1: The dependency on the agents plugin names the versions that moai works with. Input: `plugin.json` of moai. Behavior: `dependencies` accepts `@soksak/plugin-agents` from 0.0.5, which predates the definitions and the maker contract that moai uses. Expected: the range starts at the first agents release with the extension point `makers` and the definition form that moai writes.
 - [o] F1250-6 — P1, follows core F1250: `plugin.json` declares the publisher `maker` as `soksak`, which the core plugin reader requires. Red: the `validateManifest` of the current core refused the manifest of HEAD with `plugin moai: maker is required`. Green: the converted manifest passes `validateManifest`.
