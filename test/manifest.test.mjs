@@ -8,7 +8,7 @@ const manifest = JSON.parse(read("plugin.json"));
 const pkg = JSON.parse(read("package.json"));
 
 // The plugin declares only the fields of the plugin manifest that it uses at this stage: the surface adds its tab fields and its composition.
-const FIELDS = ["id", "name", "description", "dependencies", "contributes", "mark", "icon", "surface", "programs"];
+const FIELDS = ["id", "name", "description", "maker", "dependencies", "contributes", "mark", "icon", "surface", "programs"];
 
 test("plugin.json declares only the manifest fields of this stage", () => {
   assert.deepEqual(Object.keys(manifest).filter((field) => !FIELDS.includes(field)), []);
