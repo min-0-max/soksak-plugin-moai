@@ -1,5 +1,6 @@
 # 기능
 
+- [o] M35 — P1: package.json의 repository 필드는 registry가 요구하는 https 주소 https://github.com/min-0-max/soksak-plugin-moai로 저장소를 적는다. 입력: 필드가 npm 형식 git+https://github.com/min-0-max/soksak-plugin-moai.git였다. 동작: 필드는 https://github.com/min-0-max/soksak-plugin-moai를 담는다. 검증: make check 통과.
 - [ ] M33 — P1: agents plugin 의존성은 moai가 동작하는 버전을 적는다. Input: moai의 `plugin.json`. Behavior: `dependencies`가 `@soksak/plugin-agents`를 0.0.5부터 받는데, 그 버전은 moai가 쓰는 정의와 maker 계약보다 오래됐다. Expected: 범위는 확장 지점 `makers`와 moai가 쓰는 정의 형식을 가진 첫 agents 릴리즈에서 시작한다.
 - [o] F1250-6 — P1, core F1250을 따른다: `plugin.json`은 publisher `maker`를 `soksak`으로 선언한다. core plugin reader가 이를 요구한다. Red: 현재 core의 `validateManifest`가 HEAD의 manifest를 `plugin moai: maker is required`로 거부했다. Green: 변환된 manifest가 `validateManifest`를 통과한다.
 - [o] F1250-6-1 — P1, F1250-6에 연결: manifest 테스트는 이 단계가 쓰는 `plugin.json` field 목록을 확인하며, F1250-6이 `maker`를 선언한 뒤 목록에 `maker`를 둔다. Red: `node --test test/manifest.test.mjs`가 추가 field `maker`로 실패했다(로컬 CI gate의 `make test` 실패). Green: 목록에 `maker`가 있고, `test/manifest.test.mjs`가 8개 중 8개 통과한다.

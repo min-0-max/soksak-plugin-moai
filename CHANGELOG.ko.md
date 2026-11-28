@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- M35: package.json의 repository 필드는 registry가 요구하는 https://github.com/min-0-max/soksak-plugin-moai 형식이다.
 - F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.
 - M32: specs page는 `.moai/`를 seed하지 않고, release build는 seed를 쓰지 않는다.
 - M34: specs page는 `spec-audit`를, 설정 저장은 `config-load`를 선언된 인자로 실행한다.
