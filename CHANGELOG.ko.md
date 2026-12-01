@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- M9: surface 교체 기록이 다시 본문을 가져요.
 - M36: version은 0.0.7이고, registry format 4 build가 목록에 오른 최신 version에서 읽는 `plugin.json`의 `maker` 필드를 release한다.
 - M35: package.json의 repository 필드는 registry가 요구하는 https://github.com/min-0-max/soksak-plugin-moai 형식이다.
 - F1250-6: `plugin.json`이 `maker`를 `soksak`으로 선언한다. 배포 조직의 publisher다.

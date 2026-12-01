@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- M9: The record of the surface replacement states its text again.
 - M36: The version is 0.0.7, which releases the `maker` field of `plugin.json` for the registry format 4 build, which reads it from the newest listed version.
 - M35: The package.json repository field is https://github.com/min-0-max/soksak-plugin-moai, the form that the registry requires.
 - F1250-6: `plugin.json` declares `maker` as `soksak`, the publisher of the release organisation.
