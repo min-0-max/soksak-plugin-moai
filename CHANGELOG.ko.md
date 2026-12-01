@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- M16: moai 바이너리 기록은 core F1071-2 대기가 충족됐다고 적고, 남은 일은 응용 프로그램에서 실행하는 것이에요.
 - M9: surface 교체 기록이 다시 본문을 가져요.
 - M36: version은 0.0.7이고, registry format 4 build가 목록에 오른 최신 version에서 읽는 `plugin.json`의 `maker` 필드를 release한다.
 - M35: package.json의 repository 필드는 registry가 요구하는 https://github.com/min-0-max/soksak-plugin-moai 형식이다.
