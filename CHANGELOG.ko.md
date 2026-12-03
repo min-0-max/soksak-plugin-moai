@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- M36: version 0.0.7가 릴리즈됐다.
 - M37: `engines.soksak` 범위는 `^0.0.61`이에요. `maker` 멤버를 읽는 첫 core release이고, core 0.0.60은 표에 없는 멤버가 있는 manifest를 거부해요.
 - M8: screen parent 기록은 각 문장을 한 번만 적어요.
 - M16: moai 바이너리 기록은 core F1071-2 대기가 충족됐다고 적고, 남은 일은 응용 프로그램에서 실행하는 것이에요.
