@@ -2,6 +2,7 @@
 
 [English](CHANGELOG.md)
 
+- M38: main push는 검사만 실행한다. 사람이 `gh workflow run release.yml -R min-0-max/soksak-plugin-moai --ref main`으로 release를 시작한다.
 - M36: version 0.0.7가 릴리즈됐다.
 - M37: `engines.soksak` 범위는 `^0.0.61`이에요. `maker` 멤버를 읽는 첫 core release이고, core 0.0.60은 표에 없는 멤버가 있는 manifest를 거부해요.
 - M8: screen parent 기록은 각 문장을 한 번만 적어요.
