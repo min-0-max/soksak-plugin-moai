@@ -2,6 +2,7 @@
 
 [한국어](CHANGELOG.ko.md)
 
+- M39: A push to main and a pull request start no workflow; a person runs the checks with `gh workflow run ci.yml -R min-0-max/soksak-plugin-moai --ref main`, and a release runs them through `release.yml`.
 - M38: A push to main runs only the checks; a person starts a release with `gh workflow run release.yml -R min-0-max/soksak-plugin-moai --ref main`.
 - M36: Version 0.0.7 is released.
 - M37: The `engines.soksak` range is `^0.0.61`, the first core release that reads the `maker` member of `plugin.json`, because core 0.0.60 refuses a manifest with a member its table does not list.
